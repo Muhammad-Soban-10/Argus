@@ -4,7 +4,7 @@
 
 What kind of file is this, does its name match its contents, and have I seen these bytes before? Argus answers those questions locally. Select files or a folder, inspect the evidence and export the results. The dashboard needs no installation, server or API key.
 
-[Portable dashboard](build/Argus-Standalone.html) · [Analysis details](docs/Analysis.md) · [Verification](docs/Testing.md) · [Sources and credits](docs/Source-review.md)
+[User guide](docs/guide.md) · [Portable dashboard](build/Argus-Standalone.html) · [Analysis details](docs/Analysis.md) · [Verification](docs/Testing.md) · [Sources and credits](docs/Source-review.md)
 
 ![Argus desktop dashboard with file and folder selection](docs/images/dashboard.png)
 
