@@ -1,0 +1,4 @@
+Classroom simulation
+Subject: Account notice
+Review code: LAB-CREDENTIAL-PROMPT
+No action is required. This is a fictional training notice.

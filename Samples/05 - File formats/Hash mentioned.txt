@@ -1,0 +1,2 @@
+Reference only. Text containing a known digest must not trigger a whole-file match.
+156335b95ba216456f1ac0894b7b9d6ad95404ac7df447940f21646ca0090673

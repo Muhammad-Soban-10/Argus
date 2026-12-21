@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Argus · Static file analyzer</title>
+<link rel="stylesheet" href="app/style.css">
+<script defer src="app/match-code.js"></script>
+<script defer src="app/cpu.js"></script>
+<script defer src="app/rules.js"></script>
+<script defer src="app/examples.js"></script>
+<script defer src="app/format-samples.js"></script>
+<script defer src="app/archive.js"></script>
+<script defer src="app/inspect.js"></script>
+<script defer src="app/scan.js"></script>
+<script defer src="app/tools.js"></script><script defer src="app/evidence.js"></script>
+<script defer src="app/ui.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="shield" viewBox="0 0 40 40"><path d="M3 20 8 12Q20 -1 32 12l5 8-5 8Q20 41 8 28Z"/><path d="M3 20Q20 2 37 20Q20 38 3 20Z"/><circle cx="20" cy="20" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 18l2.4-7H22l-2.4 7.3A2.5 2.5 0 0 1 17.3 20H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="library" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.3c-1 .7-1.5 1-1.5 2.2M12 17h.01"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v6h6M8 13h7m-7 4h5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M10 5a2.3 2.3 0 0 1 4 0l8 13a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3Z"/><path d="M12 10v4m0 3h.01"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg aria-hidden="true"><use href="#shield"/></svg>Argus</div>
+<div class="tools"><div class="privacy"><i></i> Local only</div><button id="helpBtn" class="icon" aria-label="How to use Argus" title="How to use Argus"><svg><use href="#help"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1>Static file analyzer</h1><p>Inspect formats, checksums and file contents offline.</p></div>
+<div class="catalogTools"><button id="hashBtn" class="glass"><span aria-hidden="true">#</span> Check hash</button><button id="rulesBtn" class="glass"><svg><use href="#library"/></svg>Signatures <span id="ruleCount"></span></button></div>
+</div>
+<section id="drop" class="drop glass" aria-label="Scan files">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 330 228" class="artwork">
+<defs>
+<linearGradient id="base" x1=".1" y1="0" x2=".78" y2="1"><stop stop-color="#ffbc96"/><stop offset=".48" stop-color="#be665d"/><stop offset="1" stop-color="#492541"/></linearGradient>
+<linearGradient id="sheet" x2="0.25" y2="1"><stop stop-color="#ffe6ce"/><stop offset="1" stop-color="#d48b9e"/></linearGradient>
+<linearGradient id="lid" x1=".05" y1="0" x2=".88" y2="1"><stop stop-color="#fcc8a1" stop-opacity=".94"/><stop offset=".39" stop-color="#e5978a" stop-opacity=".95"/><stop offset=".82" stop-color="#aa5668" stop-opacity=".95"/><stop offset="1" stop-color="#803858"/></linearGradient>
+<linearGradient id="edge" x2=".6" y2="1"><stop stop-color="#fff3d8"/><stop offset="1" stop-color="#ffb2aa" stop-opacity=".55"/></linearGradient>
+<linearGradient id="laser"><stop stop-color="#ffc4a1" stop-opacity="0"/><stop offset=".24" stop-color="#ffb287"/><stop offset=".52" stop-color="#fffbdc"/><stop offset=".83" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ffcaac" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff4c7" stop-opacity="0"/><stop offset="1" stop-color="#fff4c7" stop-opacity=".36"/></linearGradient>
+<filter id="blur" x="-60%" y="-500%" width="220%" height="1100%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="158" cy="195" rx="96" ry="9" fill="#130812" opacity=".6" filter="url(#blur)"/>
+<g transform="rotate(-8 160 110)">
+<path d="M80 42h54q8 0 13 8l7 10q3 4 10 4h73q13 0 13 13v90q0 13-13 13H80q-13 0-13-13V55q0-13 13-13Z" fill="url(#base)" stroke="url(#edge)" stroke-width="1.5"/>
+<rect x="95" y="59" width="135" height="108" rx="10" fill="#e7ada7" stroke="#f5cabc" transform="rotate(13 165 110)"/>
+<rect x="89" y="65" width="146" height="92" rx="10" fill="url(#sheet)" stroke="#ffecd0" transform="rotate(4 165 110)"/>
+<path d="M68 94q-1-11 12-11h159q14 0 16 11l7 76q1 13-12 13H92q-14 0-15-13Z" fill="url(#lid)" stroke="url(#edge)" stroke-width="1.8"/>
+<path d="m90 165 30 0" stroke="#ffe1cc" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+</g>
+<path d="M49 69V53q0-9 9-9h18M251 44h18q9 0 9 9v16M49 157v16q0 9 9 9h18M251 182h18q9 0 9-9v-16" stroke="#ffc6b0" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".66"/>
+<g id="laserBar"><path d="M51 75h225v41H51Z" fill="url(#beam)"/><rect x="27" y="111" width="270" height="10" fill="url(#laser)" filter="url(#blur)"/><rect x="12" y="114.5" width="306" height="3" fill="url(#laser)"/></g>
+</svg>
+</div>
+<div class="action"><h2 id="prompt">Drop files here</h2>
+<p id="limit">Files or folders · Up to 192 MiB per file</p>
+<div class="actions"><button class="primary" id="choose"><svg><use href="#folder"/></svg>Choose files</button>
+<button id="folderBtn" class="outline">Choose folder</button></div>
+<div class="options"><button id="tryBtn">Try a sample <svg><use href="#back"/></svg></button><label title="Single files only. Folders and multiple files always run automatically."><input type="checkbox" id="steps">Step through</label></div>
+</div>
+<input type="file" multiple hidden id="picker"><input type="file" multiple webkitdirectory hidden id="folderPicker">
+<div id="live" hidden>
+<div class="liveHead"><span id="batchLabel"></span><button id="stop">Cancel scan</button></div>
+<h2 id="current"></h2>
+<div class="liveHead"><span id="phase"></span><strong id="percentage"></strong></div>
+<progress id="meter"></progress>
+<p id="readout"></p>
+<div id="paused" hidden><span>Paused for demo</span><button class="primary" id="next">Next step</button><button id="auto">Finish automatically</button></div>
+<div id="timing" role="status"></div>
+</div>
+</section>
+<div class="rowtitle"><h2>Recent scans</h2><div class="tools" id="historyActions" hidden><button id="exportBtn">Export</button><button id="clear">Clear history</button></div></div>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="refine" hidden>
+<input id="search" type="search" aria-label="Filter by filename, format or hash" placeholder="Filename, format or hash">
+<select id="filter" aria-label="Filter scan history"><option value="all">All results</option><option value="matches">Signature matches</option><option value="notes">Review notes</option><option value="copies">Duplicates</option><option value="incomplete">Incomplete</option></select>
+<span id="listed" aria-live="polite"></span></div>
+<section class="results glass" aria-label="Recent scans">
+<div id="empty"><svg><use href="#history"/></svg><span>Your scan results will appear here.</span></div>
+<p id="noResults" hidden>No results match these filters.</p><div id="results"></div>
+</section>
+<footer>Argus <i></i> Muhammad Soban <span>Files stay on your device.</span></footer>
+</main>
+<dialog id="modal"><div class="dialogTitle"><h2 id="modalTitle"></h2><button class="icon" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+<template id="motifLicense"><p class="licenseText">## Booz Allen Public License v1.0 
+
+
+### INTRODUCTION
+The Booz Allen Public License allows government, non-profit academic, other non-profit, and commercial entities access to distinctive, disruptive, and robust code with the goal of Empowering People to Change the World&amp;#8480;. Products licensed under the Booz Allen Public License are founded on the basis that collective ingenuity can make the largest impact in the community. 
+
+### DEFINITIONS
+* **Commercial Entity.** “Commercial Entity” means any individual or entity other than a government, non-profit academic, or other non-profit entity.
+* **Derivative.** “Derivative” means any work of authorship in Source Code or Object Code form that results from an addition to, deletion from, or modification of the Source Code of the Product.
+* **License.**  “License” means this Booz Allen Public License.
+* **Object Code.** “Object Code” means the form resulting from transformation or translation of Source Code into machine readable code, including but not limited to, compiled object code.
+* **Originator.** “Originator” means each individual or legal entity that creates, contributes to the creation of, or owns the Product. 
+* **Patent Claims.** “Patent Claims” means any patent claim(s) in any patent to which Originator has a right to grant a license that would be infringed by Your making, using, selling, offering for sale, having made, or importing of the Product, but for the grant of this License. 
+* **Product.** “Product” means the Source Code of the software which the initial Originator made available under this License, and any Derivative of such Source Code. 
+* **Source Code.** “Source Code” means software in human-readable form.
+* **You.** “You” means either an individual or an entity (if you are taking this license on behalf of an entity) that exercises the rights granted under this License.  
+  
+### LICENSE
+**Government/Non-Profit Academic/Other Non-Profit.**  
+This Section applies if You are not a Commercial Entity.  
+
+* **License.** Subject to the terms and conditions of this License, each Originator hereby grants You a perpetual, worldwide, non-exclusive, royalty-free license to reproduce, display, perform, modify, distribute and otherwise use the Product and Derivatives, in Source Code and Object Code form, in accordance with the terms and conditions of this License in order to support the general public good and for your internal business purposes.
+* **Distribution.** You may distribute to third parties copies of the Product, including any Derivative that You create, in Source Code or Object Code form.  If You distribute copies of the Product, including any Derivative that You create, in Source Code form, such distribution must be under the terms of this License and You must inform recipients of the Source Code that the Product is governed under this License and how they can obtain a copy of this License.  You may distribute to third parties copies of the Product, including any Derivative that You create, in Object Code form, or allow third parties to access or use the Product, including any Derivative that You create, under a license of Your choice.
+* **Commercial Sales.** You may not distribute, or allow third parties to access or use, the Product or any Derivative for a fee, unless You first obtain permission from the Originator. If Booz Allen Hamilton is the Originator, please contact Booz Allen Hamilton at  &lt;opensource@bah.com&gt;.  
+
+**Commercial Entities**.  
+This Section applies if You are a Commercial Entity.
+
+* **License.** Subject to the terms and conditions of this License, each Originator hereby grants You a perpetual, worldwide, non-exclusive, royalty-free license to reproduce, display, perform, modify, distribute and otherwise use the Product and Derivatives, in Source Code and Object Code form, in accordance with the terms and conditions of this License for the sole purpose of Your internal business purposes and the provision of services to government, non-profit academic, and other non-profit entities. 
+* **Distribution and Derivatives.** You may distribute to third parties copies of the Product, including any Derivative that You create, in Source Code or Object Code form.  If You distribute copies of the Product, including any Derivative that You create, in Source Code form, such distribution must be under the terms of this License and You must inform recipients of the Source Code that the Product is governed under this License and how they can obtain a copy of this License.  You may distribute to third parties copies of the Product, including any Derivative that You create, in Object Code form, or allow third parties to access or use the Product, including any Derivative that You create, under a license of Your choice, provided that You make available, and inform the recipient of such distribution how they can obtain, a copy of the Source Code thereof, at no charge, and inform the recipient of the Source Code that the Product is governed under this License and how they can obtain a copy of this License.
+* **Commercial Sales.** You may not distribute, or allow third parties to access or use, the Product or any Derivative for a fee, unless You first obtain permission from the Originator. If Booz Allen Hamilton, please contact Booz Allen Hamilton at &lt;opensource@bah.com&gt;.   
+
+ 
+**Patent Claim(s)**.  
+This Section applies regardless of whether You are a government, non-profit academic, or other non-profit entity or a Commercial Entity. 
+
+* **Patent License.** Subject to the limitations in the Sections above, each Originator hereby grants You a perpetual, worldwide, non-exclusive, royalty-free license under Patent Claims of such Originator to make, use, sell, offer for sale, have made, and import the Product.  The foregoing patent license does not apply (a) to any code that an Originator has removed from the Product, or (b) for infringement caused by Your modifications of the Product or the combination of any Derivative created by You or on Your behalf with other software.      
+
+### GENERAL TERMS 
+This Section applies regardless of whether You are a government, non-profit academic, or other non-profit entity or a Commercial Entity.
+
+* **Required Notices.** If You distribute the Product or a Derivative, in Object Code or Source Code form, You shall not remove or otherwise modify any proprietary markings or notices contained within or placed upon the Product or any Derivative. Any distribution of the Product or a Derivative, in Object Code or Source Code form, shall contain a clear and conspicuous Originator copyright and license reference in accordance with the below:
+	* *Unmodified Product Notice*: “This software package is licensed under the Booz Allen Public License. Copyright © 20__ [Copyright Holder Name].  All Rights Reserved.”
+	* *Derivative Notice*: “This software package is licensed under the Booz Allen Public License. Portions of this code are Copyright © 20__ [Copyright Holder Name].  All Rights Reserved.”
+* **Compliance with Laws.** You agree that You shall not reproduce, display, perform, modify, distribute and otherwise use the Product in any way that violates applicable law or regulation or infringes or violates the rights of others, including, but not limited to, third party intellectual property, privacy, and publicity rights.
+* **Disclaimer.** You understand that the Product is licensed to You, and not sold. The Product is provided on an “As Is” basis, without any warranties, representations, and guarantees, whether oral or written, express, implied or statutory, with regard to the Product, including without limitation, warranties of merchantability, fitness for a particular purpose, title, non-infringement, non-interference, and warranties arising from course of dealing or usage of trade, to the maximum extent permitted by applicable law.  Originator does not warrant that (i) the Product will meet your needs; (ii) the Product will be error-free or accessible at all times; or (iii) the use or the results of the use of the Product will be correct, accurate, timely, or otherwise reliable. You acknowledge that the Product has not been prepared to meet Your individual requirements, whether or not such requirements have been communicated to Originator. You assume all responsibility for use of the Product.
+* **Limitation of Liability.** Under no circumstances and under no legal theory, whether tort (including negligence), contract, or otherwise, shall any Originator, or anyone who distributes the Product in accordance with this License, be liable to You for any direct, indirect, special, incidental, or consequential damages of any character including, without limitation, damages for lost profits, loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses, even if informed of the possibility of such damages.
+* **Export Control.** The Product is subject to U.S. export control laws and may be subject to export or import regulations in other countries.  You agree to strictly comply with all such laws and regulations and acknowledges that You are responsible for obtaining such licenses to export, re-export, or import as may be required.
+* **Severability.** If the application of any provision of this License to any particular facts or circumstances shall be held to be invalid or unenforceable, then the validity and enforceability of other provisions of this License shall not in any way be affected or impaired thereby.  
+</p></template>
+</body></html>
+
+

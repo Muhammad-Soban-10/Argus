@@ -1,0 +1,77 @@
+{
+  "rules": [
+    {
+      "name": "Credential prompt",
+      "level": "High",
+      "text": "LAB-CREDENTIAL-PROMPT"
+    },
+    {
+      "name": "Remote access",
+      "level": "Medium",
+      "text": "LAB-REMOTE-ACCESS"
+    },
+    {
+      "name": "Unverified link",
+      "level": "Low",
+      "text": "LAB-UNVERIFIED-LINK"
+    }
+  ],
+  "hashes": [
+    {
+      "hash": "156335b95ba216456f1ac0894b7b9d6ad95404ac7df447940f21646ca0090673",
+      "family": "DarkSide",
+      "type": "Ransomware",
+      "source": "CISA MAR-10337802",
+      "url": "https://www.cisa.gov/sites/default/files/publications/MAR-10337802-1.v1.WHITE.pdf"
+    },
+    {
+      "hash": "01ec22c3394eb1661255d2cc646db70a66934c979c2c2d03df10127595dc76a6",
+      "family": "DanaBot",
+      "type": "Trojan",
+      "source": "Microsoft Security, March 13, 2025",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/"
+    },
+    {
+      "hash": "f87600e4df299d51337d0751bcf9f07966282be0a43bfa3fd237bf50471a981e",
+      "family": "DanaBot",
+      "type": "Trojan",
+      "source": "Microsoft Security, March 13, 2025",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/"
+    },
+    {
+      "hash": "0c96efbde64693bde72f18e1f87d2e2572a334e222584a1948df82e7dcfe241d",
+      "family": "DanaBot",
+      "type": "Trojan",
+      "source": "Microsoft Security, March 13, 2025",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/"
+    },
+    {
+      "hash": "32a828e2060e92b799829a12e3e87730e9a88ecfa65a4fc4700bdcc57a52d995",
+      "family": "NetSupport RAT",
+      "type": "Remote access trojan",
+      "source": "Microsoft Security, March 6, 2025",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/06/malvertising-campaign-leads-to-info-stealers-hosted-on-github/"
+    },
+    {
+      "hash": "0bb8edbff196fcd67b81ac55bfe36c1a89023d17545283db881b95ceb25eab45",
+      "type": "Trojan",
+      "file": "Bank alert.txt",
+      "demo": true,
+      "source": "Harmless classroom file"
+    },
+    {
+      "hash": "d5d28e41a804b590908ac2f83be197a547208d98e894e3bb5ab879c803342094",
+      "type": "Ransomware",
+      "file": "Locked files.txt",
+      "demo": true,
+      "source": "Harmless classroom file"
+    },
+    {
+      "hash": "47b018592fdb573656ef42d48729bc79bd0ac6a3a0ac4ef4e0589cb7f334b6c5",
+      "type": "Remote access trojan",
+      "file": "Remote session.txt",
+      "demo": true,
+      "source": "Harmless classroom file"
+    }
+  ]
+}

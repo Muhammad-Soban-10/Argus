@@ -1,0 +1,42 @@
+name: Argus checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Rebuild portable app and check generated files
+        run: |
+          python src/catalog.py
+          python src/standalone.py
+          git diff --exit-code -- app Samples build
+      - name: Verify matcher, parsers, CLI and reports
+        run: |
+          node tests/test_browser_cpu.cjs
+          node tests/fast-check.cjs
+          node --test tests/inspection.cjs
+          python tests/packages.py
+      - name: Run browser checks with the runner's Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/argus-tests" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/argus-tests/node_modules"
+          node tests/browser.cjs
+          SINGLE="$PWD/build/Argus-Standalone.html" node tests/browser.cjs

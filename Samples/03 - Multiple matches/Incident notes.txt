@@ -1,0 +1,3 @@
+LAB-REMOTE-ACCESS
+This is a fictional event log for the assembly course.
+Closing marker: LAB-CREDENTIAL-PROMPT

@@ -1,0 +1,3 @@
+Training check
+LAB-CREDENTIAL-PROMP
+The highlighted training label is missing its last letter.

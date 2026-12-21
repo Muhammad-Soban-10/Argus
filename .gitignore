@@ -1,0 +1,19 @@
+# Keep local runs, generated QA images and user reports private.
+build/*
+!build/Argus-Standalone.html
+node_modules/
+*.log
+__pycache__/
+*.pyc
+.env
+.env.*
+*.obj
+*.exe
+*.map
+*.zip
+!Samples/05 - File formats/Archive.zip
+Argus-report.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

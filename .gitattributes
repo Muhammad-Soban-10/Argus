@@ -1,0 +1,10 @@
+* text=auto eol=lf
+Samples/** -text
+*.zip binary
+*.png binary
+build/Argus-Standalone.html linguist-generated=true
+app/rules.js linguist-generated=true
+app/match-code.js linguist-generated=true
+app/format-samples.js linguist-generated=true
+app/examples.js linguist-generated=true
+src/signatures.json linguist-vendored=true
